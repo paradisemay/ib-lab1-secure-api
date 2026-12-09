@@ -87,3 +87,18 @@ curl -s http://127.0.0.1:5000/api/data \
 3. **SCA (`pip-audit` & `Trivy`)** — анализ зависимостей `requirements.txt` и репозитория на известные уязвимости (CVE/OSV/GHSA) и утечки секретов.
 
 > При первичной проверке `pip-audit` выявил известные уязвимости в `PyJWT==2.10.1`; зависимость была обновлена до `PyJWT==2.15.1` (а также обновлены `bcrypt`, `MarkupSafe`, `gunicorn`), после чего сканеры подтвердили отсутствие уязвимостей.
+
+### Результаты проверок (скриншоты)
+
+**Успешный прогон GitHub Actions (`pytest`, SAST Bandit, SCA pip-audit & Trivy):**
+
+![GitHub Actions Summary](docs/screenshots/02_actions_summary.png)
+
+**Логи сканеров SAST (Bandit) и SCA (`pip-audit`, Trivy):**
+
+![SAST and SCA Logs](docs/screenshots/05_ci_sast_sca_logs.png)
+
+**Тестирование API и мер защиты через `curl`:**
+
+![API curl Testing](docs/screenshots/01_curl_api_test.png)
+
